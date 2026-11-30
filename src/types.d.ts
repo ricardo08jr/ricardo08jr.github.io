@@ -27,6 +27,7 @@ export type EducationItem = {
   org: string;
   period: string;
   certificateImage?: string;
+  credentialUrl?: string;
   certificateAlt?: string;
   learned?: `education.${"highschool" | "college"}.learned`
     | `cert.${"aws" | "ibm" | "architecture" | "designPattern" | "ood"}.learned`;

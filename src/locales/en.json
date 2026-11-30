@@ -148,6 +148,8 @@
     }
   },
   "cert": {
+    "verify": "Verify credential",
+    "verifyName": "Verify credential for {{name}}",
     "title": "Certifications",
     "alt": "Certificate",
     "designPattern": {

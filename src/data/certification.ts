@@ -1,4 +1,5 @@
 import type { EducationItem } from "../types";
+import awsCloudPractitioner from "../assets/aws-cloud-practitioner.png";
 import designPatterns from "../assets/CourseraDesignPatterns.png";
 import objectOrientedDesign from "../assets/CourseraObjectOrientedDesign.png";
 
@@ -8,18 +9,22 @@ const certification: EducationItem[] = [
     org: "Amazon Web Services",
     period: "2026",
     learned: "cert.aws.learned",
+    certificateImage: awsCloudPractitioner,
+    credentialUrl: "https://cp.certmetrics.com/amazon/en/public/verify/credential/a30cf1e1ea1d4137a749dee8a828ee32",
   },
   {
     title: "Continuous Integration and Continuous Delivery (CI/CD)",
     org: "IBM",
     period: "2026",
     learned: "cert.ibm.learned",
+    credentialUrl: "https://www.coursera.org/account/accomplishments/verify/4V089HNPF85P",
   },
   {
     title: "Software Architecture",
     org: "University of Alberta",
     period: "2026",
     learned: "cert.architecture.learned",
+    credentialUrl: "https://www.coursera.org/account/accomplishments/verify/FX4ZPIOA4FKQ",
   },
   {
     title: "Design Patterns",

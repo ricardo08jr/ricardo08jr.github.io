@@ -54,6 +54,17 @@ export default function EducationSection({
                 <h3>{label}</h3>
                 <p>{item.org}</p>
                 {item.learned && <p className="education-learned">{t(item.learned)}</p>}
+                {item.credentialUrl && (
+                  <a
+                    className="btn-outline education-credential-link"
+                    href={item.credentialUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={t("cert.verifyName", { name: label })}
+                  >
+                    {t("cert.verify")}
+                  </a>
+                )}
               </article>
             );
           })}
