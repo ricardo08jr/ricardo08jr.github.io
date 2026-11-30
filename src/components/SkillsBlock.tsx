@@ -1,42 +1,65 @@
-import { FaGithub, FaJava, FaNodeJs, FaPhp, FaPython, FaReact } from "react-icons/fa";
-import type { CSSProperties } from "react";
-import { SiMysql, SiPostgresql, SiRedis, SiTypescript } from "react-icons/si";
-import { TbBrandCSharp } from "react-icons/tb";
+import { FaAws, FaCode, FaCubes, FaDatabase, FaFlask, FaJava } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
-const SKILLS = [
-  { name: "C#", icon: <TbBrandCSharp />, color: "#512bd4" },
-  { name: "Java", icon: <FaJava />, color: "#f89820" },
-  { name: "React", icon: <FaReact />, color: "#61dafb" },
-  { name: "GitHub", icon: <FaGithub />, color: "#ffffff" },
-  { name: "Python", icon: <FaPython />, color: "#3776ab" },
-  { name: "PHP", icon: <FaPhp />, color: "#777bb4" },
-  { name: "MySQL", icon: <SiMysql />, color: "#4479a1" },
-  { name: "PostgreSQL", icon: <SiPostgresql />, color: "#4169e1" },
-  { name: "Redis", icon: <SiRedis />, color: "#dc382d" },
-  { name: "TypeScript", icon: <SiTypescript />, color: "#3178c6" },
-  { name: "Node.js", icon: <FaNodeJs />, color: "#5fa04e" }
-];
+
+const GROUPS = [
+  {
+    title: "skills.backend",
+    icon: FaJava,
+    featured: "Java · Spring Boot · C#/.NET",
+    skills: ["Spring MVC", "Spring Data", "ASP.NET MVC", "Entity Framework Core", "Dapper", "Python", "FastAPI", "PHP", "REST APIs", "Worker Services"],
+  },
+  {
+    title: "skills.data",
+    icon: FaDatabase,
+    featured: "PostgreSQL · SQL Server",
+    skills: ["MySQL", "Redis", "SQL", "Cache-Aside Pattern"],
+  },
+  {
+    title: "skills.architecture",
+    icon: FaCubes,
+    featured: "Event-Driven Architecture (EDA)",
+    skills: ["Design Patterns", "SOLID", "Clean Code", "Outbox Pattern", "Retry", "Dead-letter"],
+    localized: ["skills.layered", "skills.asyncProcessing", "skills.concurrency", "skills.faultTolerance"],
+  },
+  {
+    title: "skills.devops",
+    icon: FaAws,
+    featured: "Amazon Web Services (AWS)",
+    skills: ["Docker", "Git", "GitHub Actions", "CI/CD", "Self-hosted Runners", "Linux"],
+  },
+  {
+    title: "skills.quality",
+    icon: FaFlask,
+    skills: ["JUnit", "Mockito", "xUnit", "MSTest", "Playwright", "Locust"],
+    localized: ["skills.unit", "skills.integration", "skills.e2e", "skills.load"],
+  },
+  {
+    title: "skills.frontend",
+    icon: FaCode,
+    skills: ["React", "Zustand", "JavaScript", "HTML", "CSS", "Razor", "Smarty"],
+  },
+] as const;
 
 export default function SkillsBlock() {
   const { t } = useTranslation();
+
   return (
     <section className="skills-section reveal" id="skills">
       <div className="container">
-        <h3 className="section-title center">{t("skills.title")}</h3>
-        <p className="section-sub center skills-sub">
-          
-        </p>
-
+        <h2 className="section-title center">{t("skills.title")}</h2>
         <div className="skills-showcase">
-          {SKILLS.map((s) => (
-            <div
-              key={s.name}
-              className="skill-showcase-card reveal"
-              style={{ "--skill-brand": s.color } as CSSProperties}
-            >
-              <div className="skill-icon">{s.icon}</div>
-              <span>{s.name}</span>
-            </div>
+          {GROUPS.map((group) => (
+            <article key={group.title} className="skill-showcase-card reveal">
+              <div className="skill-icon" aria-hidden="true"><group.icon /></div>
+              <h3>{t(group.title)}</h3>
+              {"featured" in group && <strong>{group.featured}</strong>}
+              <p>
+                {[
+                  ...group.skills,
+                  ...("localized" in group ? group.localized.map((skill) => t(skill)) : []),
+                ].join(" · ")}
+              </p>
+            </article>
           ))}
         </div>
       </div>

@@ -100,7 +100,7 @@ export default function ProjectModal({ project, onClose }: Props) {
         <div className="modal-media">
           <div className="video-wrap">
             <iframe
-              title={`${project.title} — demo`}
+              title={t("projects.video", { project: t(project.title) })}
               src={src}
               frameBorder={0}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -127,7 +127,7 @@ export default function ProjectModal({ project, onClose }: Props) {
           <div className="img-wrap" style={{ position: "relative" }}>
             <img
               src={project.image}
-              alt={project.title}
+              alt=""
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
             />
             <div
@@ -146,7 +146,7 @@ export default function ProjectModal({ project, onClose }: Props) {
                 padding: "1rem",
               }}
             >
-              Vídeo indisponível
+              {t("modal.unavailable")}
             </div>
           </div>
         </div>
@@ -168,7 +168,7 @@ export default function ProjectModal({ project, onClose }: Props) {
             borderRadius: 8,
           }}
         >
-          Vídeo indisponível
+          {t("modal.unavailable")}
         </div>
       </div>
     );
@@ -179,7 +179,7 @@ export default function ProjectModal({ project, onClose }: Props) {
       className="modal-overlay"
       role="dialog"
       aria-modal="true"
-      aria-label={`${project.title} — detalhes do projeto`}
+      aria-labelledby="project-modal-title"
       ref={overlayRef}
       onMouseDown={handleOverlayClick}
     >
@@ -190,8 +190,8 @@ export default function ProjectModal({ project, onClose }: Props) {
         tabIndex={-1}
       >
         <div className="modal-header">
-          <h3>{t(project.title as any)}</h3>
-          <button aria-label="Fechar modal" className="modal-close" onClick={onClose}>
+          <h3 id="project-modal-title">{t(project.title)}</h3>
+          <button aria-label={t("modal.close")} className="modal-close" onClick={onClose}>
             ✕
           </button>
         </div>
@@ -201,19 +201,19 @@ export default function ProjectModal({ project, onClose }: Props) {
 
           <div className="modal-details">
             <div className="modal-details-body">
-                <p className="modal-description">{t(project.description as any)}</p>
+                <p className="modal-description">{t(project.description)}</p>
 
                 {project.details && (
                   <>
-                    <h4>Detalhes</h4>
-                    <div className="modal-longtext">{t(project.details as any)}</div>
+                    <h4>{t("modal.details")}</h4>
+                    <div className="modal-longtext">{t(project.details)}</div>
                   </>
                 )}
             </div>
             <div className="modal-tags">
               {(project.tech ?? []).map((te) => (
-                <span className="tag" key={t(te as any)}>
-                  {t(te as any)}
+                <span className="tag" key={te}>
+                  {te}
                 </span>
               ))}
             </div>

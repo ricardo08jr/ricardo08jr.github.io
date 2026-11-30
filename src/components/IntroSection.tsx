@@ -1,8 +1,10 @@
 import { FaDownload, FaGithub, FaLinkedin } from "react-icons/fa";
+import cvPt from "../assets/cv-ricardo-junior.pdf";
+import cvEn from "../assets/cv-ricardo-junior-en.pdf";
 import Perfil from "../assets/perfil-removebg-preview.png";
 import { useTranslation } from "react-i18next";
 export default function IntroSection() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <section id="intro" className="intro-section reveal">
       <div className="container">
@@ -28,7 +30,7 @@ export default function IntroSection() {
               >
                 {t("intro.buttons.whatsapp")}
               </a>
-              <a className="btn-outline" href={t("intro.buttons.path-cv")} download>
+              <a className="btn-outline" href={i18n.resolvedLanguage === "en" ? cvEn : cvPt} download>
                 <FaDownload /> {t("intro.buttons.cv")}
               </a>
 

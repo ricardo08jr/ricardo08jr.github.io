@@ -1,13 +1,15 @@
+type ProjectName = "restaurant" | "kingOfMath" | "loanManager";
+
 export type Project = {
   id: string;
-  title: string;
-  description: string;
+  title: `projects.${ProjectName}.title`;
+  description: `projects.${ProjectName}.description`;
   image?: string;
   tech?: string[];
   demo?: string;
   repo?: string;
   video?: string;
-  details?: string;
+  details?: `projects.${ProjectName}.details`;
 };
 
 
@@ -20,10 +22,12 @@ export type Testimonial = {
 };
 
 export type EducationItem = {
-  title: string;
+  title?: string;
+  titleKey?: "education.highschool.title" | "education.college.title";
   org: string;
   period: string;
   certificateImage?: string;
   certificateAlt?: string;
-  learned?: string;
+  learned?: `education.${"highschool" | "college"}.learned`
+    | `cert.${"aws" | "ibm" | "architecture" | "designPattern" | "ood"}.learned`;
 };

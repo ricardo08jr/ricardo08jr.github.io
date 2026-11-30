@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ricardo Júnior - Desenvolvedor Backend</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.3;
+            color: #000;
+            background: #f5f5f5;
+            font-size: 10.5pt;
+        }
+
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: #fff;
+            padding: 0.35in;
+            min-height: 297mm;
+            position: relative;
+        }
+
+        @page {
+            size: A4;
+            margin: 0.35in;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+            .container {
+                padding: 0;
+                margin: 0;
+                min-height: 0;
+            }
+        }
+
+        .section-title {
+            break-after: avoid;
+        }
+
+        .job,
+        .education-item {
+            break-inside: avoid;
+        }
+
+        .header {
+            text-align: left;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+        }
+
+        .header h1 {
+            font-size: 12pt;
+            font-weight: bold;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        .header .title {
+            font-size: 11pt;
+            margin-bottom: 6px;
+            font-weight: normal;
+        }
+
+        .header .city {
+            font-size: 10pt;
+            margin-bottom: 6px;
+        }
+
+        .contact {
+            font-size: 9.5pt;
+            line-height: 1.4;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .contact a {
+            color: #000;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+        }
+
+        .contact img {
+            filter: grayscale(100%) brightness(0);
+            transition: 0.3s;
+        }
+
+        .contact img:hover {
+            filter: none;
+        }
+
+        .section {
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-size: 11pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 2px;
+        }
+
+        .summary {
+            text-align: justify;
+            line-height: 1.45;
+            margin-bottom: 10px;
+        }
+
+        .job {
+            margin-bottom: 10px;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2px;
+            gap: 2px;
+            flex-direction: column;
+        }
+
+        .job-title-company {
+            font-weight: bold;
+            font-size: 10.5pt;
+        }
+
+        .job-date {
+            font-style: italic;
+            font-size: 9.5pt;
+            color: #333;
+            white-space: nowrap;
+        }
+
+        .job-position {
+            font-style: italic;
+            margin-bottom: 4px;
+            font-size: 10pt;
+        }
+
+        .job ul,
+        .project ul {
+            margin-left: 18px;
+            margin-top: 3px;
+        }
+
+        .job li,
+        .project li {
+            margin-bottom: 3px;
+            line-height: 1.35;
+        }
+
+        .project {
+            margin-bottom: 8px;
+        }
+
+        .project-header {
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .project-description {
+            line-height: 1.4;
+        }
+
+        .education-item {
+            margin-bottom: 6px;
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .education-school {
+            font-weight: bold;
+        }
+
+        .education-date {
+            font-style: italic;
+            font-size: 9.5pt;
+            color: #333;
+            white-space: nowrap;
+        }
+
+        .education-degree {
+            font-size: 10pt;
+        }
+
+        .small-note {
+            margin-top: 4px;
+            font-size: 9.6pt;
+            line-height: 1.35;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="resume-container">
+        <div class="header">
+            <h1>RICARDO MATOS DE JESUS JÚNIOR</h1>
+            <div class="title">Desenvolvedor Backend</div>
+            <div class="city">Santos - São Paulo</div>
+            <div class="contact">
+                <span>Telefone: +55 (13) 98865-4001</span> |
+                <a href="mailto:ricardo08jr@hotmail.com">ricardo08jr@hotmail.com</a> |
+                <a href="https://github.com/ricardo08jr" target="_blank" rel="noopener noreferrer">
+                    GitHub
+                </a> |
+                <a href="https://www.linkedin.com/in/ricardo-matos-de-jesus-j%C3%BAnior-a9b4b134a/" target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                </a> |
+                <a href="https://ricardo08jr.github.io/" target="_blank" rel="noopener noreferrer">Portfólio</a>
+            </div>
+        </div>
+
+
+       <div class="section">
+            <div class="section-title">Resumo Profissional</div>
+            <!-- <div class="summary">
+    Experiência em desenvolvimento de software fullstack, atuando tanto no back-end quanto no front-end, com foco na construção de <strong>APIs REST</strong> escaláveis e interfaces integradas de alta qualidade.
+    <br><br>
+    Vivência com <strong>bancos de dados relacionais</strong>, <strong>ORMs</strong> e <strong>testes automatizados</strong>, além de atuação com ferramentas como <strong>Docker</strong> e <strong>Redis</strong> para cache, mensageria e padronização de ambientes.
+    <br><br>
+    Experiência com múltiplas linguagens e frameworks, incluindo <strong>Java (Spring)</strong>, <strong>Python (FastAPI)</strong>, <strong>PHP</strong>, <strong>C#</strong> e <strong>React</strong>, permitindo adaptação a diferentes cenários e necessidades de negócio.
+    <br><br>
+    Atuação na <strong>integração entre front-end e back-end</strong>, estruturando fluxos de dados, consumo de APIs e garantindo consistência, performance e boa experiência do usuário.
+    <br><br>
+    Conhecimento em <strong>integração contínua e entrega contínua (CI/CD)</strong>, com uso de ferramentas como <strong>GitHub Actions</strong>, além de boas práticas de conteinerização e automação de pipelines.
+    <br><br>
+    Experiência com <strong>arquitetura em camadas</strong>, <strong>Arquitetura Orientada a Eventos (EDA)</strong>, <strong>Outbox Pattern</strong>, estratégias de <strong>retry</strong> e <strong>dead-letter</strong>, além de aplicação de princípios de <strong>Clean Code</strong> e qualidade de software.
+    <br><br>
+    Vivência em <strong>levantamento de requisitos</strong>, comunicação com stakeholders, manutenção e evolução de sistemas, além de acompanhamento de métricas e apoio em ciclos de melhoria contínua.
+</div> -->
+ <div class="summary">
+                Desenvolvedor de software com foco em backend, utilizando <strong>Java, Spring Boot e C#/.NET</strong>. Desenvolvo APIs REST, integrações, sistemas corporativos e serviços de processamento em segundo plano com bancos de dados relacionais.
+                <br><br>
+                Atuo com otimização de desempenho, cache, arquitetura orientada a eventos, testes automatizados e pipelines CI/CD. Tenho a certificação <strong>AWS Certified Cloud Practitioner</strong> e interesse em arquitetura de software, escalabilidade e confiabilidade.
+            </div>
+            <!-- C# -->
+             <!-- Frontend -->
+              <!-- <div class="summary">
+                Foco no desenvolvimento full stack utilizando C# no back-end e React no front-end, atuando na construção de aplicações modernas, escaláveis e de alta qualidade. Possuo experiência com o ecossistema ASP.NET, incluindo ASP.NET Core, Web API e Entity Framework, desenvolvendo APIs REST, integrações e soluções voltadas para performance e manutenção simples.
+
+                <br><br>
+
+                No frontend, trabalho com React na criação de interfaces dinâmicas, componentizadas e responsivas, integrando aplicações com APIs e garantindo uma boa experiência para o usuário.
+
+                <br><br>
+
+                Tenho experiência com testes automatizados utilizando xUnit e Moq, além de trabalhar com Docker, Redis, GitHub Actions e bancos de dados MySQL e PostgreSQL, aplicando boas práticas de conteinerização, cache, mensageria e automação de pipelines CI/CD.
+
+                <br><br>
+
+                Também possuo vivência com Arquitetura Orientada a Eventos (EDA), Outbox Pattern, Clean Code, testes de integração, estratégias de retry e dead-letter, documentação técnica e evolução contínua de sistemas, sempre com foco em escalabilidade, qualidade e facilidade de manutenção.
+
+                <br><br>
+
+                Além do desenvolvimento técnico, tenho experiência em levantamento de requisitos, comunicação com stakeholders, correção e evolução de sistemas, acompanhamento de fases beta e análise de métricas de uso.
+            </div> -->
+             <!-- Back-end -->
+             <!-- <div class="summary">
+                Vasto conhecimento no desenvolvimento back-end com foco em <strong>C#</strong> e no ecossistema <strong>ASP.NET</strong> (<strong>ASP.NET Core</strong>, <strong>Web API</strong>, <strong>Entity Framework</strong>), atuando na construção de <strong>APIs REST</strong> escaláveis e de alta qualidade. Tenho experiência com <strong>ORM</strong>, <strong>testes automatizados</strong> com <strong>xUnit</strong> e <strong>Moq</strong>, além de trabalhar com <strong>Docker</strong>, <strong>Redis</strong> (mensageria/cache) e bancos <strong>MySQL</strong> e <strong>PostgreSQL</strong>.
+                <br><br>
+                Possuo vivência complementar com <strong>Java</strong> (incluindo <strong>Java 17</strong>), <strong>Spring Boot</strong>, <strong>Python</strong> (<strong>FastAPI</strong>), <strong>PHP</strong> (<strong>Smarty</strong>) e <strong>React</strong>, contribuindo em diferentes contextos de desenvolvimento.
+                <br><br>
+                Também possuo experiência prática com <strong>Docker</strong>, <strong>Redis</strong> e <strong>GitHub Actions</strong>, aplicando boas práticas de conteinerização, estratégias de cache e mensageria, além de automação de pipelines para entregas contínuas e escaláveis. Experiência com <strong>Arquitetura Orientada a Eventos (EDA)</strong>, <strong>Outbox Pattern</strong>, <strong>Clean Code</strong>, boas práticas, estratégias de retry e dead-letter, testes unitários, testes de integração e documentação técnica, com foco em escalabilidade, manutenção simples e evolução contínua dos sistemas.
+                <br><br>
+                Possuo vivência em levantamento de requisitos, comunicação com stakeholders, correção e evolução de sistemas, além de condução de fases beta e análise de métricas de uso.
+            </div> -->
+            <!-- Php -->
+             <!-- Front -->
+             <!-- <div class="summary">
+    Experiência em <strong>desenvolvimento fullstack</strong>, atuando com <strong>PHP</strong> em conjunto com <strong>Smarty</strong> na manutenção e evolução de <strong>sistemas legados</strong>, trabalhando em aplicações onde não há separação clara entre front-end e back-end, com foco em código limpo, organizado e de fácil manutenção.
+    <br><br>
+    Atuação no desenvolvimento de interfaces web com <strong>React</strong>, utilizando <strong>Zustand</strong> para gerenciamento de estado em aplicações escaláveis e de alta performance, garantindo integração eficiente com serviços e APIs.
+    <br><br>
+    Vivência na integração entre <strong>front-end e back-end</strong>, consumindo APIs, estruturando fluxos de dados e assegurando consistência, performance e boa experiência do usuário.
+    <br><br>
+    Experiência com <strong>React</strong> e <strong>Zustand</strong>, além de <strong>HTML</strong>, <strong>CSS</strong> e <strong>JavaScript</strong>, com foco na construção de <strong>componentes reutilizáveis</strong> e organização eficiente de estados globais e locais.
+    <br><br>
+    Experiência complementar no desenvolvimento de <strong>APIs REST</strong> utilizando <strong>Java (Spring Boot)</strong> e <strong>Python (FastAPI)</strong>, contribuindo para arquitetura de serviços e integração entre sistemas.
+    <br><br>
+    Vivência com <strong>bancos de dados relacionais</strong> como <strong>MySQL</strong> e <strong>PostgreSQL</strong>, utilizando <strong>PDO</strong> e <strong>ORMs</strong>, além de versionamento com <strong>migrations</strong>.
+    <br><br>
+    Experiência com <strong>testes automatizados</strong> no ecossistema PHP utilizando <strong>PHPUnit</strong>, <strong>Pest</strong> e <strong>Mockery</strong>, incluindo testes unitários e de integração, garantindo qualidade e confiabilidade das aplicações.
+    <br><br>
+    Atuação com <strong>Git</strong>, <strong>Docker</strong>, <strong>CI/CD</strong> e <strong>Redis</strong>, contribuindo para ambientes padronizados, escaláveis e eficientes.
+    <br><br>
+    Conhecimento em <strong>arquitetura em camadas</strong>, <strong>EDA</strong>, estratégias de <strong>retry</strong> e <strong>dead-letter</strong>, além de boas práticas como <strong>Clean Code</strong> e metodologias ágeis como <strong>Scrum</strong> e <strong>Kanban</strong>.
+</div>   -->
+             <!-- Back -->
+             <!-- <div class="summary">
+                Experiência em <strong>desenvolvimento back-end com PHP</strong>, atuando na criação e manutenção de <strong>APIs REST</strong>, com foco em escrita de código limpo, eficiente e bem documentado, preparado para ambientes de alta disponibilidade e baixo tempo de resposta.
+                <br><br>
+                Vivência com <strong>bancos de dados relacionais</strong> como <strong>MySQL</strong> e <strong>PostgreSQL</strong>, utilizando <strong>PDO</strong> e <strong>ORMs</strong> para modelagem e acesso a dados, além de versionamento de schema com <strong>migrations</strong>, garantindo controle e evolução estruturada do banco.
+                <br><br>
+                Experiência com <strong>testes automatizados</strong> utilizando <strong>PHPUnit</strong>, incluindo testes unitários e de integração, assegurando qualidade, confiabilidade e cobertura das funcionalidades desenvolvidas.
+                <br><br>
+                Atuação com <strong>controle de versão utilizando Git</strong>, além de uso de ferramentas como <strong>Docker</strong> para padronização de ambientes e <strong>Redis</strong> para cache e mensageria, contribuindo para aplicações mais performáticas e escaláveis.
+                <br><br>
+                Conhecimento em <strong>autenticação e segurança</strong> com <strong>JWT</strong>, integração entre serviços com <strong>cURL</strong> ou <strong>Guzzle</strong>, envio de e-mails com <strong>PHPMailer</strong> e uso de variáveis de ambiente com <strong>dotenv</strong>.
+                <br><br>
+                Experiência com <strong>arquitetura em camadas</strong>, <strong>arquitetura orientada a eventos (EDA)</strong>, estratégias de <strong>retry</strong> e tratamento de falhas com <strong>dead-letter</strong>, além de monitoramento com <strong>Sentry</strong> e boas práticas como <strong>Clean Code</strong>.
+                <br><br>
+                Vivência no desenvolvimento de novas funcionalidades, manutenção de sistemas, documentação técnica e colaboração em times ágeis, contribuindo para a evolução contínua dos produtos.
+            </div> -->
+                       <!-- Python -->
+            <!-- <div class="summary">
+                Experiência em <strong>desenvolvimento back-end com Python</strong>, atuando na criação e manutenção de <strong>APIs REST</strong> utilizando <strong>FastAPI</strong>, com foco em escrita de código limpo, eficiente e bem documentado, preparado para ambientes de alta disponibilidade e baixo tempo de resposta.
+                <br><br>
+                Vivência com <strong>bancos de dados relacionais</strong> como <strong>PostgreSQL</strong>, utilizando <strong>SQLAlchemy</strong> e <strong>SQLModel</strong> para modelagem e acesso a dados, além de versionamento de schema com <strong>Alembic</strong>, garantindo controle e evolução estruturada do banco.
+                <br><br>
+                Experiência com <strong>testes automatizados</strong> utilizando <strong>Pytest</strong>, incluindo testes unitários e de integração (sincronos e assíncronos), assegurando qualidade, confiabilidade e cobertura das funcionalidades desenvolvidas.
+                <br><br>
+                Atuação com <strong>controle de versão utilizando Git</strong>, além de uso de ferramentas como <strong>Docker</strong> para padronização de ambientes e <strong>Redis</strong> para cache e mensageria, contribuindo para aplicações mais performáticas e escaláveis.
+                <br><br>
+                Conhecimento em <strong>autenticação e segurança</strong> com JWT, integração entre serviços com <strong>HTTPX</strong>, envio de e-mails com <strong>aiosmtplib</strong> e uso de variáveis de ambiente com <strong>python-dotenv</strong>.
+                <br><br>
+                Experiência com <strong>arquitetura em camadas</strong>, <strong>arquitetura orientada a eventos (EDA)</strong>, <strong>Outbox Pattern</strong>, estratégias de <strong>retry</strong> com <strong>Tenacity</strong> e tratamento de falhas com <strong>dead-letter</strong>, além de monitoramento com <strong>Sentry</strong> e boas práticas como <strong>Clean Code</strong>.
+                <br><br>
+                Vivência no desenvolvimento de novas funcionalidades, manutenção de sistemas, documentação técnica e colaboração em times ágeis, contribuindo para a evolução contínua dos produtos.
+            </div> -->
+            <!-- FullStack Java-->
+             <!-- <div class="summary">
+                Vasto conhecimento no desenvolvimento <strong>full stack</strong> com foco em <strong>Java</strong> (experiência com Java 17) e no ecossistema <strong>Spring</strong> (<strong>Spring Boot</strong>, <strong>Spring MVC</strong>, <strong>Spring Data</strong>), atuando na construção de <strong>APIs REST</strong> escaláveis e de alta qualidade, integradas a interfaces modernas e responsivas utilizando <strong>React</strong> e gerenciamento de estado com <strong>Zustand</strong>.
+                <br><br>
+                Tenho experiência com <strong>JPA/Hibernate</strong> e testes automatizados com <strong>JUnit</strong> e <strong>Mockito</strong>, além de trabalhar com <strong>Docker</strong>, <strong>Redis</strong> (mensageria/cache) e bancos <strong>MySQL</strong> e <strong>PostgreSQL</strong>, garantindo aplicações robustas tanto no back-end quanto no frontend.
+                <br><br>
+                No desenvolvimento frontend, possuo experiência com <strong>React</strong> na criação de interfaces performáticas, componentizadas e de fácil manutenção, utilizando <strong>Zustand</strong> para gerenciamento de estado simples e eficiente, além de boas práticas de organização, reutilização de componentes e integração com APIs.
+                <br><br>
+                Possuo vivência complementar com <strong>Python (FastAPI)</strong>, <strong>PHP (Smarty)</strong>, <strong>C#</strong> e <strong>ASP.NET</strong>, contribuindo em diferentes contextos de desenvolvimento.
+                <br><br>
+                Também possuo experiência prática com <strong>Docker</strong>, <strong>Redis</strong> e <strong>GitHub Actions</strong>, aplicando boas práticas de conteinerização, estratégias de cache e mensageria, além de automação de pipelines para entregas contínuas e escaláveis. Experiência com <strong>Arquitetura Orientada a Eventos (EDA)</strong>, <strong>Outbox Pattern</strong>, <strong>Clean Code</strong>, boas práticas, estratégias de retry e dead-letter, testes unitários, testes de integração e documentação técnica, com foco em escalabilidade, manutenção simples e evolução contínua dos sistemas.
+                <br><br>
+                Possuo vivência em levantamento de requisitos, comunicação com stakeholders, correção e evolução de sistemas, além de condução de fases beta e análise de métricas de uso, sempre buscando alinhar experiência do usuário com eficiência técnica.
+            </div> -->
+             <!-- QA Java-->
+              <!-- <div class="summary">
+    Profissional de tecnologia com experiência em desenvolvimento de software e forte interesse em qualidade de software e testes. Atuei no desenvolvimento e manutenção de aplicações utilizando <strong>Java</strong> (Java 17) e o ecossistema <strong>Spring</strong> (<strong>Spring Boot</strong>, <strong>Spring MVC</strong>, <strong>Spring Data</strong>), participando da construção de <strong>APIs REST</strong>, integração com bancos de dados e implementação de testes automatizados com <strong>JUnit</strong> e <strong>Mockito</strong>.
+    <br><br>
+    Possuo experiência com <strong>JPA/Hibernate</strong>, <strong>Docker</strong>, <strong>Redis</strong>, <strong>MySQL</strong>, <strong>PostgreSQL</strong> e <strong>GitHub Actions</strong>, além de vivência em práticas de integração e entrega contínua, conteinerização e automação de processos.
+    <br><br>
+    Ao longo da minha trajetória, participei da análise e correção de bugs, validação de funcionalidades, testes unitários, testes de integração, documentação técnica e evolução contínua de sistemas, desenvolvendo uma visão analítica voltada para qualidade, confiabilidade e manutenção de software.
+    <br><br>
+    Possuo vivência complementar com <strong>Python (FastAPI)</strong>, <strong>PHP (Smarty)</strong>, <strong>C#</strong>, <strong>ASP.NET</strong> e <strong>React</strong>, além de conhecimentos em <strong>Arquitetura Orientada a Eventos (EDA)</strong>, <strong>Outbox Pattern</strong>, <strong>Clean Code</strong> e boas práticas de desenvolvimento. Também tenho experiência em levantamento de requisitos, comunicação com stakeholders e trabalho em equipes ágeis, contribuindo para entregas de qualidade e melhoria contínua dos produtos.
+</div> -->
+            <!-- Back-end Java-->
+
+            <!-- <div class="summary">
+                Vasto conhecimento no desenvolvimento back-end com foco em <strong>Java</strong> (experiência com Java 17) e no ecossistema <strong>Spring</strong> (<strong>Spring Boot</strong>, <strong>Spring MVC</strong>, <strong>Spring Data</strong>), atuando na construção de <strong>APIs REST</strong> escaláveis e de alta qualidade. Tenho experiência com <strong>JPA/Hibernate</strong> e testes automatizados com <strong>JUnit</strong> e <strong>Mockito</strong>, além de trabalhar com <strong>Docker</strong>, <strong>Redis</strong> (mensageria/cache) e bancos <strong>MySQL</strong> e <strong>PostgreSQL</strong>.
+                <br><br>
+                Possuo vivência complementar com <strong>Python (FastAPI)</strong>, <strong>PHP (Smarty)</strong>, <strong>C#</strong>, <strong>ASP.NET</strong> e <strong>React</strong>, contribuindo em diferentes contextos de desenvolvimento.
+                <br><br>
+                Também possuo experiência prática com <strong>Docker</strong>, <strong>Redis</strong> e <strong>GitHub Actions</strong>, aplicando boas práticas de conteinerização, estratégias de cache e mensageria, além de automação de pipelines para entregas contínuas e escaláveis. Experiência com  <strong>Arquitetura Orientada a Eventos (EDA) </strong>, <strong>Outbox Pattern</strong>, <strong>Clean Code</strong>, boas práticas, estratégias de retry e dead-letter, testes unitários, testes de integração e documentação técnica, com foco em escalabilidade, manutenção simples e evolução contínua dos sistemas.
+                <br><br>
+                Possuo vivência em levantamento de requisitos, comunicação com stakeholders, correção e evolução de sistemas, além de condução de fases beta e análise de métricas de uso.
+            </div> -->
+            <!--Enxuta-->
+            <!-- <div class="summary">
+                Vasto conhecimento no desenvolvimento back-end com foco no ecossistema <strong>Java (17)</strong> e <strong>Spring (Boot, MVC, Data)</strong>, especializado na construção de <strong>APIs REST</strong> robustas e escaláveis. Experiência prática em testes automatizados (<strong>JUnit, Mockito</strong>), <strong>JPA/Hibernate</strong> e no desenho de <strong>Arquiteturas Orientadas a Eventos (EDA)</strong> aplicando o <em>Outbox Pattern</em>, estratégias de <em>retry</em> e <em>dead-letter</em>.
+                <br><br>
+                Domínio em conteinerização com <strong>Docker</strong>, mensageria/cache com <strong>Redis</strong>, bancos de dados (<strong>MySQL, PostgreSQL</strong>) e automação de pipelines CI/CD via <strong>GitHub Actions</strong>, com forte embasamento em <strong>Clean Code</strong>. Vivência complementar em <strong>Python (FastAPI)</strong>, <strong>C# (ASP.NET)</strong> e <strong>React</strong>, além de atuação direta no levantamento de requisitos junto a <strong>stakeholders</strong>.
+            </div> -->
+        </div>
+
+        <div class="section">
+            <div class="section-title">Experiência Profissional</div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-title-company">Desenvolvedor de Software (Estágio)</div>
+                    <div class="job-date">Setembro 2026 - Atual</div>
+                </div>
+                <div class="job-position">MBM Systems</div>
+                <ul>
+                    <li>Otimizei uma consulta em <strong>SQL Server</strong>, reduzindo o tempo de execução de <strong>90 para 10 segundos (aproximadamente 89% de redução)</strong>.</li>
+                    <li>Implementei o <strong>Cache-Aside Pattern</strong> em uma funcionalidade com tempo de resposta de aproximadamente 30 segundos, tornando as consultas subsequentes com cache praticamente instantâneas e reduzindo acessos ao banco de dados.</li>
+                    <li>Desenvolvi e mantive sistemas corporativos de logística portuária com <strong>C#, ASP.NET MVC, Razor, .NET Framework, .NET Core, Entity Framework e Dapper</strong>, incluindo consultas SQL, stored procedures e views.</li>
+                    <li>Desenvolvi <strong>Worker Services</strong> para integração com APIs REST de sistemas parceiros, processamento de filas e importação automatizada de documentos fiscais eletrônicos (NF-e) da SEFAZ.</li>
+                    <li>Implementei mecanismos de <strong>retry, controle de concorrência, processamento paralelo e tolerância a falhas</strong> para aumentar a confiabilidade das integrações.</li>
+                    <li>Implementei pipelines <strong>CI/CD</strong> e configurei runners self-hosted para execução automatizada de testes; desenvolvi testes unitários, de integração e E2E com <strong>xUnit, MSTest e Playwright</strong>.</li>
+                    <li>Desenvolvi uma ferramenta interna de validação de configurações e parâmetros para identificar inconsistências e prevenir falhas nos ambientes dos clientes.</li>
+                </ul>
+            </div>
+
+
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-title-company">Desenvolvedor de Software</div>
+                    <div class="job-date">Março 2025 - Abril 2026</div>
+                </div>
+                <div class="job-position">Daoster</div>
+                <ul>
+                    <li>Desenvolvi e mantive APIs REST com <strong>Java, Spring Boot, Spring MVC e Spring Data</strong>, implementando autenticação JWT com foco em segurança e manutenibilidade.</li>
+                    <li>Desenvolvi e evoluí aplicações web full-stack com <strong>PHP, Smarty, HTML, CSS e JavaScript</strong>, integrando regras de negócio às interfaces dos usuários.</li>
+                    <li>Analisei fluxos, dependências e regras de negócio em sistemas legados, identificando oportunidades de melhoria na manutenção e escalabilidade.</li>
+                    <li>Modelei, mantive e otimizei bancos de dados <strong>MySQL</strong> e consultas SQL, com foco em desempenho e integridade dos dados.</li>
+                    <li>Desenvolvi testes automatizados com <strong>JUnit e Mockito</strong> para validação de regras de negócio e prevenção de regressões.</li>
+                    <li>Realizei deploy e administração de ambientes via <strong>cPanel</strong>, com foco na estabilidade e segurança dos sistemas.</li>
+                    <li>Participei do levantamento e validação de requisitos com clientes, da definição de funcionalidades e da documentação técnica em ambiente ágil (<strong>Scrum/Kanban</strong>).</li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-title-company">Analista de Desenvolvimento de Software (Freelancer)</div>
+                    <div class="job-date">Outubro 2025 - Março 2026</div>
+                </div>
+                <div class="job-position">Projeto sob contrato – Sistema Jurídico</div>
+                <ul>
+                    <li>Desenvolvi uma API REST com <strong>Python e FastAPI</strong>, utilizando arquitetura em camadas e orientada a eventos (EDA), com foco em escalabilidade e manutenibilidade.</li>
+                    <li>Validei o desempenho da API REST por meio de testes de carga com <strong>Locust</strong>, simulando até <strong>500 usuários concorrentes</strong>.</li>
+                    <li>Containerizei os ambientes de desenvolvimento, testes e produção com <strong>Docker</strong>, reduzindo o tempo de configuração inicial de <strong>aproximadamente 4 horas para poucos minutos</strong>.</li>
+                    <li>Modelei fluxos orientados a eventos com <strong>Redis, Outbox Pattern, retry e dead-letter</strong>, contribuindo para a confiabilidade na entrega de eventos críticos e tolerância a falhas.</li>
+                    <li>Automatizei pipelines de <strong>CI/CD com GitHub Actions</strong>, executando <strong>mais de 200 testes</strong> unitários e de integração, com <strong>95% de cobertura</strong> do código crítico do domínio.</li>
+                    <li>Desenvolvi interfaces web com <strong>React e Zustand</strong>, aplicando componentização, separação de responsabilidades e integração com APIs REST.</li>
+                    <li>Implementei mecanismos de logging e coleta de métricas para acompanhamento da aplicação e identificação de falhas.</li>
+                    <li>Participei da validação de requisitos, documentação técnica, comunicação com o cliente e evolução das funcionalidades do sistema jurídico.</li>
+                </ul>
+            </div>
+        </div>
+         <div class="section">
+            <div class="section-title">Projetos</div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-title-company">Projeto de Conclusão de Curso (TCC) – Sistema de Gestão e Automação Comercial</div>
+                    <div class="job-date">Data de Realização: 2024</div>
+                </div>
+                <div class="job-position">Etec Aristóteles Ferreira</div>
+                <p class="project-description">
+                    Neste projeto, projetei e desenvolvi uma solução completa de ERP e automação comercial voltada para o setor de
+                    varejo e gastronomia. A aplicação foi estruturada em C# com ASP.NET Framework, utilizando MySQL para
+                    persistência de dados e modelagem de um ecossistema integrado entre desktop, web e mobile.
+
+                </p>
+                <ul>
+                    <li><strong>Gestão de Inventário e Suprimentos:</strong> Implementei um módulo de controle de estoque avançado com filtros dinâmicos, alertas de nível crítico e gestão de fichas técnicas.</li>
+
+                    <li>Desenvolvi um CRUD de itens com suporte a anexos (imagens) e lógica de venda individualizada para composição de produtos complexos.</li>
+
+                    <li><strong>Segurança e Governança (RBAC):</strong> Estruturei um sistema de controle de acesso baseado em funções (Role-Based Access Control), com permissões granulares por cargo para garantir integridade e segregação de funções.</li>
+
+                    <li><strong>Operações em Tempo Real:</strong> Desenvolvi um aplicativo mobile de comanda para gestão de mesas e pedidos, integrado a um módulo de fluxo de caixa (atual e histórico), permitindo fechamento e conciliação financeira.</li>
+
+                    <li><strong>Inteligência de Dados e Auditoria:</strong> Projetei dashboards com representações gráficas para suporte à tomada de decisão.</li>
+
+                    <li>Implementei uma Galeria de Registros para rastreabilidade completa de movimentações (entradas e saídas) e um sistema de avaliação de fornecedores.</li>
+                </ul>
+            </div>
+          </div>
+        <div class="section">
+            <div class="section-title">Trabalho Voluntário</div>
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-title-company">Etec Aristóteles Ferreira</div>
+                    <div class="job-date">2025 - 2026</div>
+                </div>
+                <div class="job-position">Colaborador Voluntário (World Café)</div>
+                <ul>
+                    <li>Participei ativamente de dinâmicas de <strong>World Café</strong> como convidado externo, prestando mentoria e feedbacks de lógica, arquitetura de software e validação de ideias para grupos em fase de desenvolvimento de TCC.</li>
+                </ul>
+            </div>
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-title-company">Etec Aristóteles Ferreira</div>
+                    <div class="job-date">2022</div>
+                </div>
+                <div class="job-position">Monitor de Estudos de Matemática</div>
+               <ul>
+                    <li>Liderei um grupo de estudos e atuei como monitor para turmas do ensino médio.</li>
+                    <li>Planejei trilhas semanais, produzi listas de exercícios e simulados, corrigi atividades e ofereci atendimento individual para reforço de conteúdos.</li>
+                    <li>Ajustei a metodologia conforme feedbacks, promovendo participação, autonomia e melhor preparo para provas.</li>
+                    <li>Fortaleci habilidades de <strong>comunicação didática</strong>, <strong>liderança</strong>, <strong>organização</strong> e <strong>resolução de problemas</strong>.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Formação Acadêmica</div>
+            <div class="education-item">
+                <div class="education-header">
+                    <div class="education-school">Fatec Rubens Lara “Santos”</div>
+                    <div class="education-date">2025 - 2027</div>
+                </div>
+                <div class="education-degree">Análise e Desenvolvimento de Sistemas (Noturno)</div>
+            </div>
+            <div class="education-item">
+                <div class="education-header">
+                    <div class="education-school">Etec Aristóteles Ferreira</div>
+                    <div class="education-date">2022 - 2024</div>
+                </div>
+                <div class="education-degree">Ensino Médio com Habilitação Técnica em Desenvolvimento de Sistemas</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Certificação profissional</div>
+            <div class="education-item">
+                <div class="education-header">
+                    <div class="education-school">
+                        AWS Certified Cloud Practitioner (CLF-C02)
+                    </div>
+                    <div class="education-date">2026</div>
+                </div>
+            
+                <div class="education-degree">Amazon Web Services (AWS)</div>
+            
+                <div class="small-note">
+                    Cloud Computing, AWS Core Services, Cloud Architecture,
+                    AWS Well-Architected Framework, Security and Compliance,
+                    IAM, Billing and Pricing.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Certificados de conclusão de cursos</div>
+            <div class="education-item">
+                <div class="education-header">
+                    <div class="education-school">Continuous Integration and Continuous Delivery (CI/CD)</div>
+                    <div class="education-date">2026</div> </div> <div class="education-degree">IBM</div>
+                    <div class="small-note">CI/CD Pipelines, GitHub Actions, Tekton, OpenShift Pipelines, GitOps, Argo CD, Kubernetes, Docker, Infrastructure as Code (IaC), Automation Testing, DevOps and Continuous Deployment.</div>
+                </div>
+            <div class="education-item">
+                <div class="education-header">
+                    <div class="education-school">Software Architecture - Software Design and Architecture Specialization</div>
+                    <div class="education-date">2026</div>
+                </div>
+                <div class="education-degree">University of Alberta</div>
+                <div class="small-note">Software Architecture, UML, Architectural Patterns, Quality Attributes, Trade-off Analysis, System Design, Deployment Diagrams, Component Diagrams e Distributed Systems.</div>
+            </div>
+            <div class="education-item">
+                <div class="education-header">
+                    <div class="education-school">Design Patterns - Software Design and Architecture Specialization</div>
+                    <div class="education-date">2026</div>
+                </div>
+                <div class="education-degree">University of Alberta</div>
+                <div class="small-note">Design Patterns, SOLID, Code Smells, Refactoring, Clean Code, OOP e Software Architecture.</div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-header">
+                    <div class="education-school">Object-Oriented Design - Software Design and Architecture Specialization</div>
+                    <div class="education-date">2026</div>
+                </div>
+                <div class="education-degree">University of Alberta</div>
+                <div class="small-note">UML, Software Design, User Stories, Modelagem de Domínio e Clean Design.</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Idiomas</div>
+            <div class="small-note"><strong>Português:</strong> Nativo</div>
+            <div class="small-note"><strong>Inglês:</strong> Intermediário (leitura, escrita e conversação básica)</div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,7 +1,8 @@
-import { FaBriefcase, FaReact, FaPython, FaPhp } from "react-icons/fa";
+import { FaBriefcase, FaReact, FaPython, FaPhp, FaDatabase } from "react-icons/fa";
+import { TbBrandCSharp } from "react-icons/tb";
+import { DiJava } from "react-icons/di";
 import { 
   SiPostgresql, 
-  SiTypescript, 
   SiDocker, 
   SiGithubactions, 
   SiRedis,
@@ -10,8 +11,9 @@ import {
   SiHtml5,
   SiCss,
   SiJavascript,
-
-
+  SiSpringboot,
+  SiFastapi,
+  SiJunit5
 } from "react-icons/si";
 import { useTranslation } from "react-i18next";
 
@@ -20,20 +22,20 @@ import { useTranslation } from "react-i18next";
 
 const EXPERIENCES = [
   {
-    title: "experience.freelancer.role",
-    org: "experience.freelancer.type",
-    period: "experience.freelancer.period",
-    description:
-      `experience.freelancer.description`,
+    title: "experience.mbm.role",
+    org: "experience.mbm.company",
+    period: "experience.mbm.period",
+    description: "experience.mbm.description",
     technologies: [
-      {name: "Python", icon:FaPython},
-      { name: "PostgreSQL", icon: SiPostgresql },
-      {name: "Redis", icon:SiRedis},
-      { name: "Docker", icon: SiDocker },
-      { name: "Github Actions", icon: SiGithubactions },
-      { name: "React", icon: FaReact },
-      { name: "TypeScript", icon: SiTypescript }
-    ]
+      { name: "C#", icon: TbBrandCSharp },
+      { name: ".NET", icon: null },
+      { name: "ASP.NET MVC", icon: null },
+      { name: "SQL Server", icon: FaDatabase },
+      { name: "Entity Framework", icon: null },
+      { name: "Dapper", icon: null },
+      { name: "Worker Services", icon: null },
+      { name: "Cache-Aside", icon: null },
+    ],
   },
   {
     title: "experience.daoster.role",
@@ -42,13 +44,37 @@ const EXPERIENCES = [
     description:
       `experience.daoster.description`,
     technologies: [
-      {name: "PHP", icon:FaPhp},
+      { name: "Java", icon: DiJava },
+      { name: "Spring Boot", icon: SiSpringboot },
+      { name: "Spring MVC", icon: null },
+      { name: "Spring Data", icon: null },
+      { name: "JUnit", icon: SiJunit5 },
+      { name: "Mockito", icon: null },
+      { name: "PHP", icon: FaPhp, FaDatabase },
       { name: "MySQL", icon: SiMysql },
       { name: "cPanel", icon: SiCpanel },
-      { name: "Smarty" , icon: null},
+      { name: "Smarty", icon: null },
       { name: "HTML", icon: SiHtml5 },
       { name: "CSS", icon: SiCss },
       { name: "JavaScript", icon: SiJavascript }
+    ]
+  },
+  {
+    title: "experience.freelancer.role",
+    org: "experience.freelancer.type",
+    period: "experience.freelancer.period",
+    description:
+      `experience.freelancer.description`,
+    technologies: [
+      {name: "Python", icon:FaPython},
+      { name: "FastAPI", icon: SiFastapi },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      {name: "Redis", icon:SiRedis},
+      { name: "Docker", icon: SiDocker },
+      { name: "GitHub Actions", icon: SiGithubactions },
+      { name: "React", icon: FaReact },
+      { name: "Zustand", icon: null },
+      { name: "Locust", icon: null }
     ]
   },
   {
@@ -58,12 +84,12 @@ const EXPERIENCES = [
     description:
       `experience.teaching.description`,
     technologies: [
-      { name: "experience.teaching.techs.didacticCommunication", icon: null },
-      { name: "experience.teaching.techs.leadershipGroup", icon: null },
-      { name: "experience.teaching.techs.lessonPlanning", icon: null }
+      { label: "experience.teaching.techs.didacticCommunication", icon: null },
+      { label: "experience.teaching.techs.leadershipGroup", icon: null },
+      { label: "experience.teaching.techs.lessonPlanning", icon: null }
     ]
   }
-];
+] as const;
 
 
 export default function ExperienceTimeline() {
@@ -81,19 +107,22 @@ export default function ExperienceTimeline() {
               <article key={`${item.title}-${item.period}`} className="experience-item reveal">
                 <span className="experience-dot" aria-hidden="true" />
                 <div className="experience-content">
-                  <p className="experience-period">{t(item.period as any)}</p>
-                  <h3>{t(item.title as any)}</h3>
-                  <p className="experience-org">{t(item.org as any)}</p>
-                  <p className="experience-description">{t(item.description as any)}</p>
+                  <p className="experience-period">{t(item.period)}</p>
+                  <h3>{t(item.title)}</h3>
+                  <p className="experience-org">{t(item.org)}</p>
+                  {[t(item.description, { returnObjects: true })].flat().map((paragraph) => (
+                    <p key={paragraph} className="experience-description">{paragraph}</p>
+                  ))}
 
-                  <div className="experience-tech" aria-label={`Tecnologias usadas em ${item.title}`}>
+                  <div className="experience-tech">
                     {item.technologies.map((tech) => {
                       const Icon = tech.icon;
+                      const label = "label" in tech ? t(tech.label) : tech.name;
 
                       return (
-                        <span key={tech.name} className="experience-tech-item" title={tech.name}>
+                        <span key={label} className="experience-tech-item" title={label}>
                           {Icon && <Icon aria-hidden="true" />}
-                          <small>{t(tech.name as any)}</small>
+                          <small>{label}</small>
                         </span>
                       );
                     })}

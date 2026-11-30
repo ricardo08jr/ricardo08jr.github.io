@@ -9,7 +9,7 @@ const projects: Project[] = [
     image: WebEstoque,
     tech: [ "C# ASP.NET", "MySQL","Ionic Angular", "TypeScript"],
     video: "https://youtu.be/7jo9zVUW0-0",
-    repo: "https://github.com/ricardo08jr/restaurant-management-system?tab=readme-ov-file#sum%C3%A1rio",
+    repo: "https://github.com/ricardo08jr/restaurant-management-system",
     details: "projects.restaurant.details"
   },
   {
@@ -17,9 +17,8 @@ const projects: Project[] = [
     title: "projects.kingOfMath.title",
     description: `projects.kingOfMath.description`,
     image: KingLogo,
-    tech: ["Ionic Framework","Angular","projects.kingOfMath.downloads"],
-    demo: "https://play.google.com/store/apps/details?id=com.kingssoftware.kingofmath&pcampaignid=web_share&pli=1",
-    repo: "",
+    tech: ["Ionic Framework","Angular"],
+    demo: "https://play.google.com/store/apps/details?id=com.kingssoftware.kingofmath",
     video: "https://www.youtube.com/watch?v=R6BOlvQ1uR0",
     details: `projects.kingOfMath.details`
   },

@@ -3,8 +3,8 @@ import { FaGraduationCap } from "react-icons/fa";
 import type { EducationItem } from "../types";
 import { useTranslation } from "react-i18next";
 type EducationSectionProps = {
-    id: string;
-  title?: string;
+  id: string;
+  title: "cert.title" | "education.title";
   education?: EducationItem[];
   Icon?: React.ElementType;
   defaultImage?: string | null;
@@ -12,8 +12,8 @@ type EducationSectionProps = {
 };
 
 export default function EducationSection({
-  id = "",
-  title = "Minha Formação",
+  id,
+  title,
   education = [],
   Icon = FaGraduationCap,
   defaultImage = null,
@@ -30,29 +30,33 @@ export default function EducationSection({
     <section id={id} className={`experience-section reveal ${className}`}>
       <div className="container">
         <h2 className="section-title resume-title">
-          <Icon aria-hidden="true" /> {t(title as any)}
+          <Icon aria-hidden="true" /> {t(title)}
         </h2>
 
         <div className="education-grid">
-          {education.map((item) => (
-            <article key={`${item.title}-${item.period}`} className="education-card reveal">
-              <p className="education-period">{item.period}</p>
+          {education.map((item) => {
+            const label = item.titleKey ? t(item.titleKey) : item.title;
 
-              {item.certificateImage && (
-                <img
-                  className="education-certificate"
-                  src={item.certificateImage}
-                  alt={item.certificateAlt ?? `Certificado do curso ${item.title}`}
-                  loading="lazy"
-                  onError={handleImageError}
-                />
-              )}
+            return (
+              <article key={`${item.titleKey ?? item.title}-${item.period}`} className="education-card reveal">
+                <p className="education-period">{item.period}</p>
 
-              <h3>{t(item.title as any)}</h3>
-              <p>{t(item.org as any)}</p>
-              <p className="education-learned">{t(item.learned as any)}</p>
-            </article>
-          ))}
+                {item.certificateImage && (
+                  <img
+                    className="education-certificate"
+                    src={item.certificateImage}
+                    alt={item.certificateAlt ?? `${t("cert.alt")} — ${label}`}
+                    loading="lazy"
+                    onError={handleImageError}
+                  />
+                )}
+
+                <h3>{label}</h3>
+                <p>{item.org}</p>
+                {item.learned && <p className="education-learned">{t(item.learned)}</p>}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,14 +1,14 @@
 import type { EducationItem } from "../types";
 const education: EducationItem[] = [
   {
-    title: "education.highschool.title",
+    titleKey: "education.highschool.title",
     org: "Etec Aristóteles Ferreira",
     period: "2022 - 2024",
     learned:
       `education.highschool.learned`
   },
   {
-    title: "education.college.title",
+    titleKey: "education.college.title",
     org: "Fatec Rubens Lara “Santos”",
     period: "2025 - 2027",
     learned:

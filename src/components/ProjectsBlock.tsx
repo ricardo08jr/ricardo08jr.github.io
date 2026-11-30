@@ -21,39 +21,40 @@ export default function ProjectsBlock() {
               tabIndex={0}
               onClick={() => setSelected(p)}
               onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
+                if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+                  e.preventDefault();
                   setSelected(p);
                 }
               }}
               role="button"
-              aria-label={`Abrir detalhes do projeto ${t(p.title as any)}`}
+              aria-label={t("projects.open", { project: t(p.title) })}
             >
               <div className="project-media">
-                <img src={p.image || DefaultImage} alt={p.title} />
+                <img src={p.image || DefaultImage} alt="" loading="lazy" />
               </div>
 
               <div className="project-info">
-                <h4>{t(p.title as any)}</h4>
-                {String(t(p.description as any)).split("\n").map((linha, index) => (
+                <h4>{t(p.title)}</h4>
+                {String(t(p.description)).split("\n").map((linha, index) => (
                        <p key={index}>{linha}</p>
                  ))}
 
                 <div className="project-footer">
                   <div className="tags">
                     {p.tech?.map((te) => (
-                      <span className="tag" key={t(te as any)}>
-                        {t(te as any)}
+                      <span className="tag" key={te}>
+                        {te}
                       </span>
                     ))}
                   </div>
-                  <div className="links" aria-hidden>
+                  <div className="links" onClick={(event) => event.stopPropagation()}>
                     {p.demo && (
-                      <a href={p.demo} target="_blank" rel="noreferrer" title="Demo">
+                      <a href={p.demo} target="_blank" rel="noreferrer" aria-label={t("buttons.demo")} title={t("buttons.demo")}>
                         <FaExternalLinkAlt />
                       </a>
                     )}
                     {p.repo && (
-                      <a href={p.repo} target="_blank" rel="noreferrer" title="Repo">
+                      <a href={p.repo} target="_blank" rel="noreferrer" aria-label={t("buttons.repo")} title={t("buttons.repo")}>
                         <FaGithub />
                       </a>
                     )}

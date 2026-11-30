@@ -12,7 +12,7 @@ export default function LanguageSwitcher() {
   };
 
   return (
-    <button onClick={toggle} className="lang-btn">
+    <button onClick={toggle} className="lang-btn" aria-label={i18n.resolvedLanguage === "en" ? "Mudar para português" : "Switch to English"}>
       <FaGlobe size={20} />
     </button>
   );

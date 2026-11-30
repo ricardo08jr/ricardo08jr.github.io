@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import Topbar from "./components/Topbar";
 import IntroSection from "./components/IntroSection";
 import AboutSection from "./components/AboutSection";
@@ -12,6 +13,13 @@ import DefaultImage from "./assets/no-image-available.jpg"
 import education from "./data/education";
 import certification from "./data/certification";
 export default function App() {
+  const { t, i18n } = useTranslation();
+
+  useEffect(() => {
+    document.documentElement.lang = i18n.resolvedLanguage === "en" ? "en" : "pt-BR";
+    document.title = `${t("intro.name")} | ${t("intro.roles")}`;
+  }, [i18n.resolvedLanguage, t]);
+
   useEffect(() => {
     document.body.classList.add("page-loaded");
 

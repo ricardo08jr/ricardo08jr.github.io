@@ -1,100 +1,128 @@
 {
-    "skills":{
-        "title": "My Skills"
+  "skills": {
+    "title": "Technical Skills",
+    "backend": "Backend",
+    "data": "Databases and Caching",
+    "architecture": "Software Architecture",
+    "quality": "Software Quality",
+    "devops": "Cloud and DevOps",
+    "frontend": "Frontend",
+    "layered": "Layered Architecture",
+    "asyncProcessing": "Asynchronous Processing",
+    "concurrency": "Concurrency Control",
+    "faultTolerance": "Fault Tolerance",
+    "unit": "Unit Testing",
+    "integration": "Integration Testing",
+    "e2e": "End-to-End Testing",
+    "load": "Load Testing"
+  },
+  "contact": {
+    "title": "Contact",
+    "placeHolders": {
+      "completeName": "Full Name *",
+      "email": "Email *",
+      "phone": "Phone",
+      "subject": "Subject *",
+      "message": "Message *"
     },
-    "contact": {
-        "title": "Contact",
-        "placeHolders": {
-        "completeName": "Full Name *",
-        "email": "Email *",
-        "phone": "Phone",
-        "subject": "Subject *",
-        "message": "Message *"
-        },
-        "button": {
-        "send": "Send Message"
-        },
-        "info": {
-            "title": "Information",
-            "emailLabel": "Email",
-            "whatsapp": "WhatsApp",
-            "location": "Location",
-            "links": {
-                "linkedin": "LinkedIn",
-                "github": "GitHub"
-            }
-        }
+    "button": {
+      "send": "Send Message"
+    },
+    "info": {
+      "title": "Information",
+      "emailLabel": "Email",
+      "whatsapp": "WhatsApp",
+      "location": "Location",
+      "links": {
+        "linkedin": "LinkedIn",
+        "github": "GitHub"
+      }
     }
-    ,
-    "modal":{
-        "details": "Details"
-    },
-    "buttons":{
-        "demo": "View Demo",
-        "repo": "View Repository"
-    },
-    "menu": {
-        "start": "Start",
-        "about": "About",
-        "projects": "Projects",
-        "experience": "Experience",
-        "certifications": "Certifications",
-        "education": "Education",
-        "skills": "Skills",
-        "contact": "Contact"
-    },
-    "intro": {
+  },
+  "modal": {
+    "unavailable": "Video unavailable",
+    "details": "Details",
+    "close": "Close"
+  },
+  "buttons": {
+    "demo": "View Demo",
+    "repo": "View Repository"
+  },
+  "menu": {
+    "start": "Start",
+    "about": "About",
+    "projects": "Projects",
+    "experience": "Experience",
+    "certifications": "Certifications",
+    "education": "Education",
+    "skills": "Skills",
+    "contact": "Contact"
+  },
+  "intro": {
     "greeting": "Hello, I am",
     "name": "Ricardo Júnior",
-    "roles": "Fullstack Developer • Backend Developer",
-    "description": "I develop web applications focused on clean architecture, performance, and user experience. I turn ideas into products.",
+    "roles": "Backend Developer",
+    "description": "I build REST APIs and system integrations with Java, Spring Boot, and C#/.NET, focusing on performance and reliability.",
     "buttons": {
       "projects": "View Projects",
       "whatsapp": "WhatsApp",
-      "cv": "Download CV",
-      "path-cv":"/src/assets/cv-ricardo-junior-en.pdf"
+      "cv": "Download CV"
     }
   },
   "about": {
     "title": "About Me",
-    "description": "I am a 19-year-old software developer based in Santos (SP), with 4 years of programming practice and 1 year and 3 months of professional experience. Passionate about solving problems and learning new technologies, I seek opportunities to keep growing in the tech field, focusing on best practices such as DDD, TDD, and clean architecture.",
+    "description": "Software developer focused on backend development with Java, Spring Boot, and C#/.NET. I build and maintain REST APIs, enterprise systems, integrations, relational databases, and background processing services.\n\nMy work includes performance optimization, caching strategies, event-driven architecture, automated testing, and CI/CD pipelines. I hold the AWS Certified Cloud Practitioner certification and am interested in software architecture, distributed systems, scalability, and reliability.",
     "stats": {
-      "years": "Years",
-      "technologies": "Technologies"
+      "sql": "Approximate reduction in SQL Server query execution time, from 90 to 10 seconds.",
+      "cache": "From around 30 seconds to nearly instant responses for queries served from cache.",
+      "load": "Up to 500 concurrent users simulated in a Locust load test for the legal system.",
+      "tests": "Unit and integration tests for the legal system.",
+      "coverage": "Coverage of critical domain code in the legal system.",
+      "setup": "From approximately 4 hours to a few minutes to set up environments with Docker."
     }
   },
   "projects": {
     "title": "Projects",
     "restaurant": {
       "title": "Restaurant Management System",
-      "description": "A restaurant management system developed as a final course project (TCC), featuring inventory control, orders, employee management, and business analytics.",
-      "details": "The project was built using C# ASP.NET, Ionic Angular, JavaScript, TypeScript, MySQL Workbench, as well as HTML5 and CSS for interface structure, and Figma for UI/UX design and logo creation."
+      "description": "A capstone project that helps restaurants manage inventory, orders, staff, and business reporting.",
+      "details": "To centralize inventory, orders, employee records, and reporting, this capstone project integrated a C# and ASP.NET application with MySQL for persistence and an Ionic and Angular mobile interface for handling orders."
     },
     "kingOfMath": {
       "title": "King of Math | Logic & Puzzles",
-      "description": "King of Math is an Android mobile game that challenges players to recognize patterns, solve riddles, and tackle mathematical puzzles of varying difficulty levels. Available on the Google Play Store, the game is designed for all ages to practice logic and develop reasoning in a fun and engaging way.",
-      "details": "My main purpose has always been to stimulate logical reasoning and problem-solving. The project started in high school with friends, evolving from a simple idea into something with great potential, using technologies and APIs to enhance the game.",
-      "downloads": "+500 Downloads"
+      "description": "Android game for practicing logical reasoning through arithmetic, geometry, and pattern-recognition challenges.",
+      "details": "Built with a team using Ionic and Angular. The game organizes puzzles by difficulty, tracks progress with scores, and offers content in multiple languages. The Android release is available on Google Play."
     },
     "loanManager": {
       "title": "Loaned Items Manager",
       "description": "The app allows users to register items that can be loaned, manage contacts, and track borrowed or available items.",
-      "details": "This project started as a simpler study project but evolved as I learned new concepts of architecture and design patterns.\nThe main goal of the project is to practice object-oriented development and design patterns in Java."
-    }
+      "details": "An Android study project in Java with an MVC-inspired structure. Activities and Fragments display lists, while controllers coordinate operations. Observer propagates changes to lists and Command encapsulates actions such as adding, editing, and removing items."
+    },
+    "open": "Open details for {{project}}",
+    "video": "Demo video for {{project}}"
   },
   "experience": {
     "title": "My Experience",
     "freelancer": {
-      "period": "Oct 2025 — Present",
-      "role": "Software Developer Analyst — Legal System",
-      "type": "Freelance (project-based)",
-      "description": "In this role, I analyzed and developed a RESTful API for a legal product using Python and FastAPI, structured with layered architecture and event-driven design. The system was containerized with Docker to ensure reproducible environments and consistency across development, testing, and deployment. I designed Event-Driven Architecture (EDA) flows using Redis for messaging and implemented the Outbox pattern to ensure reliable event delivery. For critical domain parts, I defined retry and dead-letter strategies. I automated the delivery pipeline using GitHub Actions CI, including unit and integration tests (also covering asynchronous flows with Pytest). I maintained a strong focus on quality, test coverage, and technical documentation, actively collaborating with the client."
+      "period": "October 2025 – March 2026",
+      "role": "Software Development Analyst (Freelance)",
+      "type": "Contract Project — Legal System",
+      "description": [
+        "Built a REST API with Python and FastAPI using layered and event-driven architecture. Implemented Redis workflows, the Outbox Pattern, retries, dead-letter handling, logging, and metrics collection.",
+        "Validated API performance with Locust by simulating up to 500 concurrent users. Standardized environments with Docker, cutting initial setup from approximately 4 hours to a few minutes.",
+        "Automated CI/CD pipelines with GitHub Actions and wrote and ran more than 200 unit and integration tests, reaching 95% coverage of critical domain code.",
+        "Built interfaces with React and Zustand, gathered requirements, wrote technical documentation, and communicated directly with the client."
+      ]
     },
     "daoster": {
-      "period": "Mar 2025 - Present",
+      "period": "March 2025 – April 2026",
       "role": "Software Developer",
       "company": "Daoster",
-      "description": "I developed a full-stack web application using PHP, integrating the Smarty template engine and working heavily on the front-end (HTML, CSS, JavaScript). I analyzed existing systems, mapped backend/frontend flows, and designed/implemented the full backend focusing on maintainability, best practices, and real-world problem solving. I performed MySQL database modeling and optimization, deployment, and server administration via cPanel, along with API integrations. I also worked directly with clients, gathering requirements and defining features, delivering both corrective and evolutionary maintenance in an agile environment."
+      "description": [
+        "Built REST APIs with Java, Spring Boot, Spring MVC, and Spring Data, using JWT authentication and automated tests with JUnit and Mockito.",
+        "Built and maintained full-stack applications with PHP, Smarty, HTML, CSS, and JavaScript. Analyzed and enhanced legacy systems, modeled and optimized MySQL databases, and managed deployments and environments through cPanel.",
+        "Gathered and validated requirements directly with clients while working in Scrum and Kanban workflows."
+      ]
     },
     "teaching": {
       "period": "2022",
@@ -106,22 +134,39 @@
         "leadershipGroup": "Group Leadership",
         "didacticCommunication": "Didactic Communication"
       }
+    },
+    "mbm": {
+      "role": "Software Developer (Internship)",
+      "company": "MBM Systems",
+      "period": "September 2026 – Present",
+      "description": [
+        "Optimized a SQL Server query from 90 to 10 seconds, a reduction of approximately 89%. Applied Cache-Aside to a feature with a response time of around 30 seconds. Subsequent queries served from cache returned nearly instantly.",
+        "Built and maintained enterprise systems and port logistics solutions with C#, ASP.NET MVC, Razor, .NET Framework, .NET Core, Entity Framework, and Dapper. Developed and optimized SQL queries, stored procedures, and views.",
+        "Built Worker Services to process queues, integrate with partner REST APIs, and automate the import of electronic invoices (NF-e) from SEFAZ. Implemented retries, concurrency control, parallel processing, and fault tolerance.",
+        "Implemented CI/CD pipelines and configured self-hosted runners. Built unit, integration, and end-to-end tests with xUnit, MSTest, and Playwright, as well as an internal tool to validate settings and parameters."
+      ]
     }
   },
   "cert": {
     "title": "Certifications",
-    "university": "University of Alberta",
     "alt": "Certificate",
     "designPattern": {
-      "title": "Design Pattern",
-      "learned": "Second course of the Software Design & Architecture specialization, focused on Design Patterns, SOLID principles, and Code Smells, emphasizing how to structure object-oriented systems in a modular and maintainable way."
+      "learned": "Course completion certificate. Second course of the Software Design & Architecture specialization, focused on Design Patterns, SOLID principles, and Code Smells, emphasizing how to structure object-oriented systems in a modular and maintainable way."
     },
     "ood": {
-      "title": "Object-Oriented Design",
-      "learned": "Course focused on object-oriented design, UML modeling, and analysis techniques such as User Stories and CRC Cards, emphasizing the importance of understanding business rules before implementation."
+      "learned": "Course completion certificate. Course focused on object-oriented design, UML modeling, and analysis techniques such as User Stories and CRC Cards, emphasizing the importance of understanding business rules before implementation."
+    },
+    "aws": {
+      "learned": "Professional certification"
+    },
+    "ibm": {
+      "learned": "Course completion certificate"
+    },
+    "architecture": {
+      "learned": "Course completion certificate"
     }
   },
-   "education": {
+  "education": {
     "title": "Education",
     "highschool": {
       "title": "High School with Technical Certification in Systems Development",
@@ -129,10 +174,10 @@
     },
     "college": {
       "title": "Systems Analysis and Development (Evening Program)",
-      "learned": "Currently attending the 3rd cycle of the Systems Analysis and Development degree, furthering knowledge in software engineering, system architecture, and application development."
+      "learned": "Degree in progress covering software engineering, systems architecture, and application development."
     }
   },
-   "footer": {
+  "footer": {
     "rights": "All rights reserved.",
     "madeWith": "Made with ReactJS"
   }
