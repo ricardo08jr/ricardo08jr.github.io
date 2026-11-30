@@ -61,7 +61,7 @@
   "intro": {
     "greeting": "Hello, I am",
     "name": "Ricardo Júnior",
-    "roles": "Backend Developer",
+    "roles": "Backend Engineer",
     "description": "I build REST APIs and system integrations with Java, Spring Boot, and C#/.NET, focusing on performance and reliability.",
     "buttons": {
       "projects": "View Projects",
@@ -71,7 +71,7 @@
   },
   "about": {
     "title": "About Me",
-    "description": "Software developer focused on backend development with Java, Spring Boot, and C#/.NET. I build and maintain REST APIs, enterprise systems, integrations, relational databases, and background processing services.\n\nMy work includes performance optimization, caching strategies, event-driven architecture, automated testing, and CI/CD pipelines. I hold the AWS Certified Cloud Practitioner certification and am interested in software architecture, distributed systems, scalability, and reliability.",
+    "description": "Backend engineer working with Java, Spring Boot, and C#/.NET. I build and maintain REST APIs, enterprise systems, integrations, relational databases, and background processing services.\n\nMy work includes performance optimization, caching strategies, event-driven architecture, automated testing, and CI/CD pipelines. I hold the AWS Certified Cloud Practitioner certification and am interested in software architecture, distributed systems, scalability, and reliability.",
     "stats": {
       "sql": "Approximate reduction in SQL Server query execution time, from 90 to 10 seconds.",
       "cache": "From around 30 seconds to nearly instant responses for queries served from cache.",
