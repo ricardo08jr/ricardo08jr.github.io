@@ -1,6 +1,8 @@
 import type { EducationItem } from "../types";
 import awsCloudPractitioner from "../assets/aws-cloud-practitioner.png";
 import designPatterns from "../assets/CourseraDesignPatterns.png";
+import ibmCiCd from "../assets/CourseraIbmCiCd.png";
+import softwareArchitecture from "../assets/CourseraSoftwareArchitecture.png";
 import objectOrientedDesign from "../assets/CourseraObjectOrientedDesign.png";
 
 const certification: EducationItem[] = [
@@ -17,6 +19,7 @@ const certification: EducationItem[] = [
     org: "IBM",
     period: "2026",
     learned: "cert.ibm.learned",
+    certificateImage: ibmCiCd,
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/4V089HNPF85P",
   },
   {
@@ -24,6 +27,7 @@ const certification: EducationItem[] = [
     org: "University of Alberta",
     period: "2026",
     learned: "cert.architecture.learned",
+    certificateImage: softwareArchitecture,
     credentialUrl: "https://www.coursera.org/account/accomplishments/verify/FX4ZPIOA4FKQ",
   },
   {
