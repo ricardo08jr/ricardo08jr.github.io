@@ -36,6 +36,7 @@ const certification: EducationItem[] = [
     period: "2026",
     learned: "cert.designPattern.learned",
     certificateImage: designPatterns,
+    credentialUrl: "https://www.coursera.org/account/accomplishments/verify/UBYAXR3MKQ00",
   },
   {
     title: "Object-Oriented Design",
@@ -43,6 +44,7 @@ const certification: EducationItem[] = [
     period: "2026",
     learned: "cert.ood.learned",
     certificateImage: objectOrientedDesign,
+    credentialUrl: "https://www.coursera.org/account/accomplishments/verify/ELN0H413HNTI",
   },
 ];
 
